@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>英語の歌クイズ：幸せなら手をたたこう</title>
+<style>
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+    background: linear-gradient(135deg, #e0f7fa 0%, #fff9c4 100%);
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 16px;
+  }
+  .container {
+    background-color: #ffffff;
+    padding: 28px 24px;
+    border-radius: 20px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    max-width: 500px;
+    width: 100%;
+    text-align: center;
+  }
+  h1 {
+    font-size: 24px;
+    color: #ff6b6b;
+    margin-top: 0;
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+  ruby {
+    ruby-align: center;
+  }
+  rt {
+    font-size: 0.55em;
+    font-weight: normal;
+  }
+  .intro-box, .quiz-box, .result-box {
+    display: none;
+  }
+  .active {
+    display: block;
+  }
+  .step-card {
+    background-color: #f8f9fa;
+    border-radius: 14px;
+    padding: 16px;
+    margin: 14px 0;
+    text-align: left;
+  }
+  .step-title {
+    font-weight: bold;
+    font-size: 16px;
+    color: #2c3e50;
+    margin-bottom: 8px;
+    line-height: 1.6;
+  }
+  .notice-box {
+    background-color: #fff3cd;
+    border: 2px solid #ffe69c;
+    color: #664d03;
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 15px;
+    margin: 16px 0;
+    text-align: left;
+    line-height: 1.8;
+  }
+  .btn {
+    background-color: #4ecdc4;
+    color: #fff;
+    border: none;
+    padding: 14px 28px;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 10px 4px;
+    display: inline-block;
+    text-decoration: none;
+    box-shadow: 0 4px 0 #3aa89f;
+    transition: transform 0.1s;
+    line-height: 1.5;
+  }
+  .btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #3aa89f;
+  }
+  .youtube-btn {
+    background-color: #ff4757;
+    box-shadow: 0 4px 0 #d63031;
+    font-size: 16px;
+    padding: 12px 22px;
+    width: 100%;
+    text-align: center;
+    margin: 6px 0 0 0;
+  }
+  .youtube-btn:active {
+    box-shadow: 0 1px 0 #d63031;
+  }
+  .sound-btn {
+    background-color: #ffe66d;
+    color: #333;
+    box-shadow: 0 4px 0 #e6c84f;
+    font-size: 16px;
+    padding: 10px 22px;
+    margin-bottom: 8px;
+  }
+  .sound-btn:active {
+    box-shadow: 0 1px 0 #e6c84f;
+  }
+  .sound-status {
+    font-size: 13px;
+    color: #888;
+    min-height: 20px;
+    margin-bottom: 10px;
+  }
+  .progress {
+    font-size: 15px;
+    font-weight: bold;
+    color: #888;
+    margin-bottom: 8px;
+    line-height: 1.6;
+  }
+  .word-display {
+    font-size: 40px;
+    font-weight: bold;
+    margin: 12px 0;
+    color: #2c3e50;
+    letter-spacing: 1px;
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .option-btn {
+    background-color: #f8f9fa;
+    color: #333;
+    border: 2px solid #dee2e6;
+    padding: 16px;
+    font-size: 19px;
+    font-weight: bold;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: background-color 0.15s;
+    line-height: 1.6;
+  }
+  .option-btn:hover {
+    background-color: #e9ecef;
+  }
+  .feedback {
+    margin-top: 16px;
+    font-size: 19px;
+    font-weight: bold;
+    min-height: 36px;
+    line-height: 1.6;
+  }
+  .score-text {
+    font-size: 24px;
+    font-weight: bold;
+    color: #2c3e50;
+    margin: 16px 0;
+    line-height: 1.6;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- スタート画面 -->
+  <div id="intro" class="intro-box active">
+    <h1>🎵 <ruby>英語<rt>えいご</rt></ruby>の<ruby>歌<rt>うた</rt></ruby>クイズ</h1>
+    <p style="font-size: 16px; margin-top: 0; line-height: 1.8;">
+      <ruby>幸<rt>しあわ</rt></ruby>せなら<ruby>手<rt>て</rt></ruby>をたたこう<br>
+      <strong>(If You're Happy and You Know It)</strong>
+    </p>
+
+    <div class="step-card">
+      <div class="step-title">① まずは<ruby>歌<rt>うた</rt></ruby>を<ruby>聴<rt>き</rt></ruby>こう！</div>
+      <a class="btn youtube-btn" href="https://www.youtube.com/results?search_query=If+You%27re+Happy+and+You+Know+It" target="_blank" rel="noopener noreferrer">
+        ▶ YouTubeで<ruby>歌<rt>うた</rt></ruby>をさがす
+      </a>
+    </div>
+
+    <div class="notice-box">
+      <strong>🔇 <ruby>音<rt>おと</rt></ruby>が<ruby>聞<rt>き</rt></ruby>こえないときは…</strong><br>
+      iPadやiPhoneの<strong>「<ruby>消音<rt>しょうおん</rt></ruby>モード（ベルのマーク）」をオフ</strong>にして、<ruby>音量<rt>おんりょう</rt></ruby>を<ruby>上<rt>あ</rt></ruby>げてから<ruby>取<rt>と</rt></ruby>り<ruby>組<rt>く</rt></ruby>んでね！
+    </div>
+
+    <button class="btn" onclick="startQuiz()">② クイズをはじめる！</button>
+  </div>
+
+  <!-- クイズ画面 -->
+  <div id="quiz" class="quiz-box">
+    <div id="progress" class="progress"></div>
+    <div id="word" class="word-display">happy</div>
+    <button class="btn sound-btn" onclick="speakWord()">🔊 <ruby>発音<rt>はつおん</rt></ruby>を<ruby>聞<rt>き</rt></ruby>く</button>
+    <div id="sound-status" class="sound-status"></div>
+    <div id="options" class="options"></div>
+    <div id="feedback" class="feedback"></div>
+    <button id="next-btn" class="btn" style="display:none;" onclick="nextQuestion()">
+      <ruby>次<rt>つぎ</rt></ruby>の<ruby>問題<rt>もんだい</rt></ruby>へ →
+    </button>
+  </div>
+
+  <!-- 結果画面 -->
+  <div id="result" class="result-box">
+    <h1>🎉 クイズ<ruby>終了<rt>しゅうりょう</rt></ruby>！</h1>
+    <p id="score-text" class="score-text"></p>
+    <button class="btn" onclick="restartQuiz()">
+      もう<ruby>一度<rt>いちど</rt></ruby><ruby>挑戦<rt>ちょうせん</rt></ruby>する
+    </button>
+  </div>
+</div>
+
+<script>
+  const quizData = [
+    {
+      word: "happy",
+      options: [
+        "<ruby>幸<rt>しあわ</rt></ruby>せな・うれしい",
+        "<ruby>悲<rt>かな</rt></ruby>しい"
+      ],
+      answer: 0
+    },
+    {
+      word: "know",
+      options: [
+        "<ruby>知<rt>し</rt></ruby>っている",
+        "<ruby>忘<rt>わす</rt></ruby>れる"
+      ],
+      answer: 0
+    },
+    {
+      word: "clap",
+      options: [
+        "ジャンプする",
+        "（<ruby>手<rt>て</rt></ruby>を）たたく"
+      ],
+      answer: 1
+    },
+    {
+      word: "hands",
+      options: [
+        "<ruby>手<rt>て</rt></ruby>",
+        "<ruby>頭<rt>あたま</rt></ruby>"
+      ],
+      answer: 0
+    },
+    {
+      word: "stomp",
+      options: [
+        "（<ruby>足<rt>あし</rt></ruby>を）<ruby>踏<rt>ふ</rt></ruby>み<ruby>鳴<rt>な</rt></ruby>らす",
+        "<ruby>走<rt>はし</rt></ruby>る"
+      ],
+      answer: 0
+    },
+    {
+      word: "feet",
+      options: [
+        "<ruby>耳<rt>みみ</rt></ruby>",
+        "<ruby>足<rt>あし</rt></ruby>"
+      ],
+      answer: 1
+    },
+    {
+      word: "shout",
+      options: [
+        "ささやく",
+        "さけぶ"
+      ],
+      answer: 1
+    },
+    {
+      word: "show",
+      options: [
+        "<ruby>見<rt>み</rt></ruby>せる・<ruby>表<rt>あらわ</rt></ruby>す",
+        "かくす"
+      ],
+      answer: 0
+    },
+    {
+      word: "surely",
+      options: [
+        "きっと・<ruby>確<rt>たし</rt></ruby>かに",
+        "ときどき"
+      ],
+      answer: 0
+    },
+    {
+      word: "face",
+      options: [
+        "せなか",
+        "<ruby>顔<rt>かお</rt></ruby>"
+      ],
+      answer: 1
+    }
+  ];
+
+  let currentQuestion = 0;
+  let score = 0;
+  let answered = false;
+  let statusTimer = null;
+
+  function startQuiz() {
+    document.getElementById("intro").classList.remove("active");
+    document.getElementById("quiz").classList.add("active");
+    showQuestion();
+  }
+
+  function showQuestion() {
+    answered = false;
+    document.getElementById("next-btn").style.display = "none";
+    document.getElementById("feedback").innerHTML = "";
+    document.getElementById("sound-status").innerHTML = "";
+
+    const q = quizData[currentQuestion];
+    document.getElementById("progress").innerHTML = `<ruby>第<rt>だい</rt></ruby> ${currentQuestion + 1} <ruby>問<rt>もん</rt></ruby> / ${quizData.length} <ruby>問<rt>もん</rt></ruby>`;
+    document.getElementById("word").innerText = q.word;
+
+    const optionsDiv = document.getElementById("options");
+    optionsDiv.innerHTML = "";
+    q.options.forEach((opt, index) => {
+      const btn = document.createElement("button");
+      btn.className = "option-btn";
+      btn.innerHTML = opt;
+      btn.onclick = () => checkAnswer(index, btn);
+      optionsDiv.appendChild(btn);
+    });
+  }
+
+  function speakWord() {
+    const status = document.getElementById("sound-status");
+    if (!('speechSynthesis' in window)) {
+      status.innerHTML = "このブラウザは<ruby>音声<rt>おんせい</rt></ruby><ruby>再生<rt>さいせい</rt></ruby>に<ruby>対応<rt>たいおう</rt></ruby>していません。";
+      return;
+    }
+
+    if (statusTimer) clearTimeout(statusTimer);
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.resume();
+
+    const word = quizData[currentQuestion].word;
+    const utterance = new SpeechSynthesisUtterance(word);
+    utterance.lang = "en-US";
+    utterance.rate = 0.85;
+
+    const voices = window.speechSynthesis.getVoices();
+    const enVoice = voices.find(v => v.lang === 'en-US') || voices.find(v => v.lang.startsWith('en'));
+    if (enVoice) {
+      utterance.voice = enVoice;
+    }
+
+    status.innerHTML = "<ruby>発音中<rt>はつおんちゅう</rt></ruby>…";
+
+    utterance.onend = () => {
+      status.innerHTML = "";
+      if (statusTimer) clearTimeout(statusTimer);
+    };
+    utterance.onerror = () => {
+      status.innerHTML = "";
+      if (statusTimer) clearTimeout(statusTimer);
+    };
+
+    statusTimer = setTimeout(() => {
+      status.innerHTML = "";
+    }, 2500);
+
+    window.speechSynthesis.speak(utterance);
+  }
+
+  function checkAnswer(selectedIndex, btn) {
+    if (answered) return;
+    answered = true;
+
+    const q = quizData[currentQuestion];
+    const feedback = document.getElementById("feedback");
+    if (selectedIndex === q.answer) {
+      feedback.innerHTML = "⭕ <ruby>正解<rt>せいかい</rt></ruby>！";
+      feedback.style.color = "#2ecc71";
+      btn.style.backgroundColor = "#d4edda";
+      btn.style.borderColor = "#28a745";
+      score++;
+    } else {
+      feedback.innerHTML = `❌ ざんねん！<ruby>正解<rt>せいかい</rt></ruby>は「${q.options[q.answer]}」`;
+      feedback.style.color = "#e74c3c";
+      btn.style.backgroundColor = "#f8d7da";
+      btn.style.borderColor = "#dc3545";
+    }
+    document.getElementById("next-btn").style.display = "inline-block";
+  }
+
+  function nextQuestion() {
+    currentQuestion++;
+    if (currentQuestion < quizData.length) {
+      showQuestion();
+    } else {
+      showResult();
+    }
+  }
+
+  function showResult() {
+    document.getElementById("quiz").classList.remove("active");
+    document.getElementById("result").classList.add("active");
+    document.getElementById("score-text").innerHTML = `${quizData.length} <ruby>問中<rt>もんちゅう</rt></ruby> ${score} <ruby>問<rt>もん</rt></ruby><ruby>正解<rt>せいかい</rt></ruby>！`;
+  }
+
+  function restartQuiz() {
+    currentQuestion = 0;
+    score = 0;
+    document.getElementById("result").classList.remove("active");
+    document.getElementById("intro").classList.add("active");
+  }
+</script>
+
+</body>
+</html>
